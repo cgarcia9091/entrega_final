@@ -1,26 +1,77 @@
-
 {% extends 'posts/base.html' %}
 
 {% block content %}
 
-<h1>
-    {% if post %}
-        Editar publicación
-    {% else %}
-        Crear publicación
-    {% endif %}
-</h1>
+<div class="formulario-contenedor">
 
-<form method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
+    <div class="formulario-encabezado">
+        <h1>
+            {% if post %}
+                Editar publicación
+            {% else %}
+                Crear publicación
+            {% endif %}
+        </h1>
 
-    {{ form.as_p }}
+        <p>Completá los datos de tu publicación.</p>
+    </div>
 
-    <button type="submit">Guardar publicación</button>
-</form>
+    <form method="POST" enctype="multipart/form-data" class="formulario-post">
 
-<br>
+        {% csrf_token %}
 
-<a href="{% url 'lista_posts' %}">Volver al listado</a>
+        {{ form.non_field_errors }}
+
+        <div class="campo-formulario">
+            <label for="{{ form.titulo.id_for_label }}">Título</label>
+            {{ form.titulo }}
+            {{ form.titulo.errors }}
+        </div>
+
+        <div class="campo-formulario">
+            <label for="{{ form.contenido.id_for_label }}">Contenido</label>
+            {{ form.contenido }}
+            {{ form.contenido.errors }}
+        </div>
+
+        <div class="campo-formulario">
+            <label for="{{ form.autor.id_for_label }}">Autor</label>
+            {{ form.autor }}
+            {{ form.autor.errors }}
+        </div>
+
+        <div class="campo-formulario">
+            <label for="{{ form.estado.id_for_label }}">Estado</label>
+            {{ form.estado }}
+            {{ form.estado.errors }}
+        </div>
+
+        <div class="campo-formulario">
+            <label for="{{ form.imagen.id_for_label }}">Imagen de la publicación</label>
+
+            {{ form.imagen }}
+            {{ form.imagen.errors }}
+
+            {% if post.imagen %}
+                <div class="imagen-actual">
+                    <p>Imagen actual:</p>
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="formulario-acciones">
+            <button type="submit" class="btn-guardar">
+                Guardar publicación
+            </button>
+
+            <a href="{% url 'lista_posts' %}" class="btn-cancelar">
+                Cancelar
+            </a>
+        </div>
+
+    </form>
+
+</div>
 
 {% endblock %}

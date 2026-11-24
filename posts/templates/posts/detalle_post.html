@@ -1,27 +1,53 @@
 
 {% extends 'posts/base.html' %}
+
+{% block title %}{{ post.titulo }} - Mi Blog{% endblock %}
+
 {% block content %}
 
-<h1>{{ post.titulo }}</h1>
+<div class="detalle-contenedor">
 
-<p><strong>Autor:</strong> {{ post.autor }}</p>
-<p><strong>Fecha:</strong> {{ post.fecha_creacion }}</p>
-<p><strong>Estado:</strong> {{ post.get_estado_display }}</p>
+    <div class="detalle-encabezado">
 
-<div>
-    <p>{{ post.contenido }}</p>
+        <a href="{% url 'lista_posts' %}" class="detalle-volver">
+            ← Volver a publicaciones
+        </a>
+
+        <span class="post-estado estado-{{ post.estado }}">
+            {{ post.get_estado_display }}
+        </span>
+
+        <h1>{{ post.titulo }}</h1>
+
+        <div class="detalle-informacion">
+            <span>Por {{ post.autor }}</span>
+            <span>{{ post.fecha_creacion|date:"d/m/Y - H:i" }}</span>
+        </div>
+
+    </div>
+
+    {% if post.imagen %}
+        <div class="detalle-imagen">
+            <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+        </div>
+    {% endif %}
+
+    <div class="detalle-contenido">
+        {{ post.contenido|linebreaks }}
+    </div>
+
+    <div class="detalle-acciones">
+
+        <a href="{% url 'editar_post' post.pk %}" class="btn-editar-detalle">
+            Editar publicación
+        </a>
+
+        <a href="{% url 'eliminar_post' post.pk %}" class="btn-eliminar-detalle">
+            Eliminar publicación
+        </a>
+
+    </div>
+
 </div>
-
-{% if post.imagen %}
-    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-width: 500px;">
-{% endif %}
-
-<br><br>
-
-<a href="{% url 'editar_post' post.pk %}">Editar publicación</a>
-
-<a href="{% url 'eliminar_post' post.pk %}">Eliminar publicación</a>
-
-<a href="{% url 'lista_posts' %}">Volver al listado</a>
 
 {% endblock %}

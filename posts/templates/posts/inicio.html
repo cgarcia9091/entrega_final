@@ -5,45 +5,84 @@
 
 {% block content %}
 
-<section class="hero">
-    <h1>Bienvenido a mi blog</h1>
+<section class="inicio-hero">
+
+   
+<div class="inicio-texto">
+
+    <span class="inicio-etiqueta">
+        BIENVENIDOS A NUESTRO BLOG
+    </span>
+
+    <h1>
+        Un espacio para compartir, aprender e innovar con Python y Django
+    </h1>
 
     <p>
-        Esta es la pagina de inicio del blog.
+        Este blog fue creado con Python y Django para compartir
+        experiencias, ideas y novedades sobre el desarrollo de software.
+        Te invitamos a descubrir, aprender y explorar junto a nosotros
+        las posibilidades de este lenguaje.
     </p>
 
-    <p>
-        Aquí encontrarás contenido relacionado al blog.
-    </p>
+    <a href="{% url 'lista_posts' %}" class="btn-inicio">
+        Explorar publicaciones
+    </a>
+
+</div>
+
+
+    <div class="inicio-decoracion">
+        <div class="inicio-icono">✦</div>
+        <span>Leer · Aprender · Compartir</span>
+    </div>
+
 </section>
 
-<section class="publicaciones">
+<section class="inicio-secundario">
+
     <h2>Últimas publicaciones</h2>
 
-    {% for post in posts %}
-        <article class="post">
-            <h3>{{ post.titulo }}</h3>
+    <p>
+        Explorá nuestros artículos más recientes y encontrá contenido
+        que pueda interesarte.
+    </p>
 
-            <p>{{ post.contenido }}</p>
+    <div class="inicio-posts">
 
-            <p>
-                <strong>Autor:</strong> {{ post.autor }}
+        {% for post in posts|slice:":3" %}
+
+            <article class="inicio-post">
+
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+                {% endif %}
+
+                <div class="inicio-post-contenido">
+                    <h3>{{ post.titulo }}</h3>
+
+                    <p>{{ post.contenido|truncatewords:15 }}</p>
+
+                    <a href="{% url 'detalle_post' post.pk %}">
+                        Leer publicación →
+                    </a>
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <p class="inicio-sin-posts">
+                Todavía no hay publicaciones disponibles.
             </p>
 
-            <p>
-                <strong>Fecha:</strong> {{ post.fecha_creacion|date:"d/m/Y H:i" }}
-            </p>
-        </article>
+        {% endfor %}
 
-    {% empty %}
-        <p>Todavía no hay publicaciones disponibles.</p>
-{% endfor %}
+    </div>
 
-<div class="ver-posts">
-    <a href="{% url 'lista_posts' %}" class="btn-ver-posts">
-        Ver posts
+    <a href="{% url 'lista_posts' %}" class="btn-todas-publicaciones">
+        Ver todas las publicaciones
     </a>
-</div>
 
 </section>
 

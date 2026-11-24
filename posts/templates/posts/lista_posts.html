@@ -1,50 +1,91 @@
+
 {% extends 'posts/base.html' %}
 
 {% block title %}Publicaciones - Mi Blog{% endblock %}
 
 {% block content %}
 
-<h1>Publicaciones del Blog</h1>
+<div class="listado-contenedor">
 
-<a href="{% url 'crear_post' %}">Crear nueva publicación</a>
+    <div class="listado-encabezado">
+        <div>
+            <h1>Publicaciones del Blog</h1>
+            <p>Descubrí todas nuestras publicaciones.</p>
+        </div>
 
-<hr>
+        <a href="{% url 'crear_post' %}" class="btn-nueva-publicacion">
+            + Nueva publicación
+        </a>
+    </div>
 
-{% for post in posts %}
-    <article class="post">
+    <div class="posts-grid">
 
-        <h2>
-            <a href="{% url 'detalle_post' post.pk %}">
-                {{ post.titulo }}
-            </a>
-        </h2>
+        {% for post in posts %}
 
-        {% if post.imagen %}
-            <img src="{{ post.imagen.url }}"
-                 alt="{{ post.titulo }}"
-                 style="max-width: 300px;">
-        {% endif %}
+            <article class="post-tarjeta">
 
-        <p>{{ post.contenido }}</p>
+                {% if post.imagen %}
+                    <div class="post-imagen">
+                        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+                    </div>
+                {% else %}
+                    <div class="post-imagen post-sin-imagen">
+                        Sin imagen
+                    </div>
+                {% endif %}
 
-        <p>
-            <strong>Autor:</strong> {{ post.autor }}
-        </p>
+                <div class="post-contenido">
 
-        <p>
-            <strong>Fecha:</strong> {{ post.fecha_creacion|date:"d/m/Y H:i" }}
-        </p>
+                    <span class="post-estado estado-{{ post.estado }}">
+                        {{ post.get_estado_display }}
+                    </span>
 
-        <a href="{% url 'editar_post' post.pk %}">Editar</a>
+                    <h2>{{ post.titulo }}</h2>
 
-        <a href="{% url 'eliminar_post' post.pk %}">Eliminar</a>
+                    <p class="post-descripcion">
+                        {{ post.contenido|truncatewords:25 }}
+                    </p>
 
-    </article>
+                    <div class="post-informacion">
+                        <span>Por {{ post.autor }}</span>
+                        <span>{{ post.fecha_creacion|date:"d/m/Y" }}</span>
+                    </div>
 
-    <hr>
+                    <div class="post-acciones">
 
-{% empty %}
-    <p>Todavía no hay publicaciones disponibles.</p>
-{% endfor %}
+                        <a href="{% url 'detalle_post' post.pk %}" class="btn-ver-post">
+                            Ver publicación
+                        </a>
+
+                        <a href="{% url 'editar_post' post.pk %}" class="btn-editar-post">
+                            Editar
+                        </a>
+
+                        <a href="{% url 'eliminar_post' post.pk %}" class="btn-eliminar-post">
+                            Eliminar
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="posts-vacio">
+                <h2>Todavía no hay publicaciones</h2>
+                <p>Cuando crees una publicación, aparecerá aquí.</p>
+
+                <a href="{% url 'crear_post' %}" class="btn-nueva-publicacion">
+                    Crear primera publicación
+                </a>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
 
 {% endblock %}

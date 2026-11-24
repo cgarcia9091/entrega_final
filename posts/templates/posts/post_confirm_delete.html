@@ -1,22 +1,36 @@
-
 {% extends 'posts/base.html' %}
 
 {% block content %}
 
-<h1>Eliminar publicación</h1>
+<div class="eliminar-contenedor">
 
-<p>¿Estás seguro de que deseas eliminar esta publicación?</p>
+    <div class="eliminar-icono">
+        !
+    </div>
 
-<h3>{{ post.titulo }}</h3>
+    <h1>Eliminar publicación</h1>
 
-<form method="POST">
-    {% csrf_token %}
+    <p class="eliminar-mensaje">
+        ¿Estás seguro de que deseas eliminar esta publicación?
+    </p>
 
-    <button type="submit">Sí, eliminar</button>
-</form>
+    <div class="eliminar-publicacion">
+        <h3>{{ post.titulo }}</h3>
+        <p>Esta acción no se puede deshacer.</p>
+    </div>
 
-<br>
+    <form method="POST" class="eliminar-acciones">
+        {% csrf_token %}
 
-<a href="{% url 'detalle_post' post.pk %}">Cancelar</a>
+        <button type="submit" class="btn-eliminar">
+            Sí, eliminar publicación
+        </button>
+
+        <a href="{% url 'detalle_post' post.pk %}" class="btn-volver">
+            Cancelar
+        </a>
+    </form>
+
+</div>
 
 {% endblock %}
