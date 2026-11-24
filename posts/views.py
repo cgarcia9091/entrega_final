@@ -1,4 +1,4 @@
-
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Post
 from .forms import PostForm
@@ -33,6 +33,7 @@ def detalle_post(request, pk):
 
 
 # Crear un post
+@login_required
 def crear_post(request):
     if request.method == "POST":
         form = PostForm(request.POST, request.FILES)
@@ -46,6 +47,7 @@ def crear_post(request):
 
 
 # Editar un post
+@login_required
 def editar_post(request, pk):
     post = get_object_or_404(Post, pk=pk)
 
@@ -64,6 +66,7 @@ def editar_post(request, pk):
 
 
 # Eliminar un post
+@login_required
 def eliminar_post(request, pk):
     post = get_object_or_404(Post, pk=pk)
 

@@ -1,0 +1,62 @@
+
+{% extends 'posts/base.html' %}
+
+{% block title %}Mi perfil - Mi Blog{% endblock %}
+
+{% block content %}
+
+<div class="perfil-contenedor">
+
+    <div class="perfil-encabezado">
+
+        <div class="perfil-avatar">
+            {% if perfil.avatar %}
+                <img src="{{ perfil.avatar.url }}" alt="Foto de perfil">
+            {% else %}
+                <div class="perfil-avatar-vacio">
+                    {{ user.username|first|upper }}
+                </div>
+            {% endif %}
+        </div>
+
+        <h1>{{ user.username }}</h1>
+        <p class="perfil-subtitulo">Mi perfil personal</p>
+
+    </div>
+
+    <div class="perfil-datos">
+
+        <div class="perfil-dato">
+            <span class="perfil-etiqueta">Correo electrónico</span>
+            <p>{{ user.email|default:"No especificado" }}</p>
+        </div>
+
+        <div class="perfil-dato">
+            <span class="perfil-etiqueta">Biografía</span>
+            <p>{{ perfil.biografia|default:"Todavía no agregaste una biografía."|linebreaksbr }}</p>
+        </div>
+
+        <div class="perfil-dato">
+            <span class="perfil-etiqueta">Sitio web</span>
+            {% if perfil.link_web %}
+                <p>
+                    <a href="{{ perfil.link_web }}" target="_blank" rel="noopener noreferrer">
+                        {{ perfil.link_web }}
+                    </a>
+                </p>
+            {% else %}
+                <p>No especificado</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <div class="perfil-acciones">
+        <a href="{% url 'editar_perfil' %}" class="btn-editar-detalle">
+            Editar mi perfil
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

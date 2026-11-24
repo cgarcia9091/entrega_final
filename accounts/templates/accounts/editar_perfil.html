@@ -1,0 +1,34 @@
+
+{% extends 'posts/base.html' %}
+
+{% block title %}Editar perfil - Mi Blog{% endblock %}
+
+{% block content %}
+
+<div class="formulario-contenedor formulario-editar-perfil">
+
+    <h1>Editar mi perfil</h1>
+
+    <p>Actualizá tu información personal.</p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <div class="acciones-perfil">
+            <button type="submit" class="btn-guardar">
+                Guardar cambios
+            </button>
+
+            <a href="{% url 'perfil' %}" class="btn-cancelar">
+                Volver a mi perfil
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
