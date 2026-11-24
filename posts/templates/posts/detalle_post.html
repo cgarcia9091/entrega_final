@@ -1,0 +1,27 @@
+
+{% extends 'posts/base.html' %}
+{% block content %}
+
+<h1>{{ post.titulo }}</h1>
+
+<p><strong>Autor:</strong> {{ post.autor }}</p>
+<p><strong>Fecha:</strong> {{ post.fecha_creacion }}</p>
+<p><strong>Estado:</strong> {{ post.get_estado_display }}</p>
+
+<div>
+    <p>{{ post.contenido }}</p>
+</div>
+
+{% if post.imagen %}
+    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-width: 500px;">
+{% endif %}
+
+<br><br>
+
+<a href="{% url 'editar_post' post.pk %}">Editar publicación</a>
+
+<a href="{% url 'eliminar_post' post.pk %}">Eliminar publicación</a>
+
+<a href="{% url 'lista_posts' %}">Volver al listado</a>
+
+{% endblock %}
