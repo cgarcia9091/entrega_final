@@ -1,27 +1,85 @@
 
 {% extends 'posts/base.html' %}
 
-{% block title %}Acerca de - Mi Blog{% endblock %}
+{% block title %}Acerca de nosotros - Mi Blog{% endblock %}
 
 {% block content %}
 
-<section class="content-section">
-    <h1>Acerca de Nosotros</h1>
+<section class="acerca-contenedor">
 
-    <p>
-        Esta es la pagina acerca de nosotros 
-    </p>
+    <div class="acerca-hero">
+        <span class="acerca-etiqueta">PYTHON · DJANGO · DESARROLLO WEB</span>
 
-    <p>
-        Este es un texto de relleno,Este es un texto de relleno,
-        Este es un texto de relleno,Este es un texto de relleno,
-        Este es un texto de relleno.
-    </p>
+        <h1>Un espacio para aprender, compartir y crear con código</h1>
 
-    <p>
-        Proyecto de aprendizaje
-        utilizando Python y Django.
-    </p>
+        <p>
+            La programación es un camino de aprendizaje constante.
+            Este blog nace como un espacio para compartir conocimientos,
+            experiencias e ideas relacionadas con Python, Django y el
+            desarrollo web, porque creemos que aprender es mucho mejor
+            cuando lo hacemos juntos.
+        </p>
+    </div>
+
+    <div class="acerca-presentacion">
+
+        <h2>¿Quiénes somos?</h2>
+
+        <p>
+            Somos un espacio dedicado al mundo del desarrollo de software,
+            donde la curiosidad y las ganas de aprender son el punto de partida.
+            Nos interesa explorar las posibilidades de Python, descubrir
+            herramientas como Django y compartir experiencias sobre la creación
+            de aplicaciones y proyectos web.
+            Nuestro objetivo es que cada publicación aporte algo útil y motive
+            a seguir aprendiendo.
+        </p>
+
+    </div>
+
+    <div class="acerca-valores">
+
+        <article class="acerca-tarjeta">
+            <div class="acerca-icono">✦</div>
+            <h3>Compartir conocimientos</h3>
+            <p>
+                Publicar ideas, recursos y experiencias sobre Python,
+                Django y programación para que el conocimiento
+                pueda llegar a más personas.
+            </p>
+        </article>
+
+        <article class="acerca-tarjeta">
+            <div class="acerca-icono">♡</div>
+            <h3>Aprender creando</h3>
+            <p>
+                Creemos que cada error, ejercicio y proyecto es una
+                oportunidad para mejorar nuestras habilidades
+                y crecer como desarrolladores.
+            </p>
+        </article>
+
+        <article class="acerca-tarjeta">
+            <div class="acerca-icono">✧</div>
+            <h3>Construir comunidad</h3>
+            <p>
+                Queremos fomentar un espacio donde principiantes
+                y apasionados por la tecnología puedan intercambiar
+                ideas, aprender y ayudarse mutuamente.
+            </p>
+        </article>
+
+    </div>
+
+    <div class="acerca-cierre">
+        <h2>Cada línea de código es una oportunidad para aprender</h2>
+
+        <p>
+            Gracias por visitar nuestro blog. ¡Sigamos aprendiendo
+            y construyendo juntos!
+        </p>
+    </div>
+
 </section>
 
 {% endblock %}

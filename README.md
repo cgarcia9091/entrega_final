@@ -115,7 +115,41 @@ Activarlo en Windows PowerShell:
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configurar las variables de entorno
+
+
+### 4. Aplicar las migraciones
+
+```bash
+python manage.py migrate
+```
+
+### 5. Crear un superusuario
+
+```bash
+python manage.py createsuperuser
+```
+
+Este usuario permitirá acceder al panel de administración de Django.
+
+### 6. Ejecutar el servidor
+
+```bash
+python manage.py runserver
+```
+
+Abrir en el navegador:
+
+`http://127.0.0.1:8000/`
+
+## Panel de administración
+
+El panel de administración se encuentra en:
+
+`http://127.0.0.1:8000/admin/`
+
+Ingresar con las credenciales del superusuario creado anteriormente.
+
+### Configurar las variables de entorno
 
 El proyecto utiliza variables de entorno para configurar la clave secreta, el modo de depuración y los hosts permitidos.
 
@@ -138,38 +172,6 @@ python -c "from django.core.management.utils import get_random_secret_key; print
 La clave generada debe configurarse como valor de `DJANGO_SECRET_KEY`. No se debe publicar ni subir al repositorio.
 
 Para un entorno de producción se debe utilizar una clave secreta propia, desactivar el modo DEBUG y configurar los hosts permitidos.
-
-### 5. Aplicar las migraciones
-
-```bash
-python manage.py migrate
-```
-
-### 6. Crear un superusuario
-
-```bash
-python manage.py createsuperuser
-```
-
-Este usuario permitirá acceder al panel de administración de Django.
-
-### 7. Ejecutar el servidor
-
-```bash
-python manage.py runserver
-```
-
-Abrir en el navegador:
-
-`http://127.0.0.1:8000/`
-
-## Panel de administración
-
-El panel de administración se encuentra en:
-
-`http://127.0.0.1:8000/admin/`
-
-Ingresar con las credenciales del superusuario creado anteriormente.
 
 ## Pruebas automatizadas
 

@@ -86,4 +86,32 @@
 
 </section>
 
+{% if not user.is_authenticated %}
+<section class="inicio-registro">
+
+    <div class="registro-contenido">
+
+        <span class="registro-etiqueta">
+            SUMATE A NUESTRA COMUNIDAD
+        </span>
+
+        <h2>
+            ¿Te apasiona Python y el desarrollo web?
+        </h2>
+
+        <p>
+            Creá tu cuenta y formá parte de nuestra comunidad.
+            Compartí ideas, descubrí publicaciones y seguí aprendiendo
+            junto a otros apasionados por la programación.
+        </p>
+
+        <a href="{% url 'registro' %}" class="btn-registro">
+            Crear mi cuenta
+        </a>
+
+    </div>
+
+</section>
+{% endif %}
+
 {% endblock %}

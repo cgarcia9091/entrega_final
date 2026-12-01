@@ -1405,3 +1405,241 @@ footer {
         height: 110px;
     }
 }
+
+/* =========================================
+   PÁGINA ACERCA DE NOSOTROS
+========================================= */
+
+.acerca-contenedor {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    color: #30213D;
+}
+
+.acerca-hero {
+    text-align: center;
+    padding: 65px 35px;
+    background: #FAF9FC;
+    border-radius: 18px;
+    border: 1px solid #CFC1DC;
+    margin-bottom: 35px;
+}
+
+.acerca-etiqueta {
+    display: inline-block;
+    color: #59416F;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.acerca-hero h1 {
+    max-width: 750px;
+    margin: 0 auto 20px;
+    font-size: 2.5rem;
+    line-height: 1.25;
+    color: #30213D;
+}
+
+.acerca-hero p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #59416F;
+}
+
+.acerca-presentacion {
+    max-width: 800px;
+    margin: 55px auto;
+    text-align: center;
+}
+
+.acerca-presentacion h2 {
+    color: #30213D;
+    font-size: 2rem;
+    margin-bottom: 18px;
+}
+
+.acerca-presentacion p {
+    color: #59416F;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.acerca-valores {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 45px 0;
+}
+
+.acerca-tarjeta {
+    background: #FAF9FC;
+    border: 1px solid #CFC1DC;
+    border-radius: 16px;
+    padding: 30px 22px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.acerca-tarjeta:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 22px rgba(48, 33, 61, 0.12);
+}
+
+.acerca-icono {
+    font-size: 2rem;
+    color: #59416F;
+    margin-bottom: 12px;
+}
+
+.acerca-tarjeta h3 {
+    color: #30213D;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.acerca-tarjeta p {
+    color: #59416F;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.acerca-cierre {
+    text-align: center;
+    background: #30213D;
+    color: #FFFFFF;
+    padding: 45px 25px;
+    border-radius: 18px;
+    margin-top: 55px;
+}
+
+.acerca-cierre h2 {
+    color: #FFFFFF;
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.acerca-cierre p {
+    color: #E8E0EF;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* Diseño adaptable para celulares y tablets */
+@media (max-width: 768px) {
+
+    .acerca-contenedor {
+        margin: 20px auto;
+        padding: 12px;
+    }
+
+    .acerca-hero {
+        padding: 40px 20px;
+    }
+
+    .acerca-hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .acerca-hero p {
+        font-size: 1rem;
+    }
+
+    .acerca-presentacion {
+        margin: 40px auto;
+    }
+
+    .acerca-presentacion h2 {
+        font-size: 1.6rem;
+    }
+
+    .acerca-valores {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .acerca-tarjeta {
+        padding: 25px 20px;
+    }
+
+    .acerca-cierre {
+        padding: 35px 20px;
+        margin-top: 40px;
+    }
+
+    .acerca-cierre h2 {
+        font-size: 1.5rem;
+    }
+}
+
+/* SECCIÓN DE REGISTRO */
+.inicio-registro {
+    padding: 55px 25px;
+    margin: 35px 0;
+    background: linear-gradient(135deg, #30245c, #6746a5);
+    border-radius: 18px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.registro-contenido {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.registro-etiqueta {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+    color: #d8c8ff;
+}
+
+.inicio-registro h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+    color: #ffffff;
+}
+
+.inicio-registro p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #f0ebff;
+}
+
+.btn-registro {
+    display: inline-block;
+    padding: 13px 30px;
+    background-color: #ffffff;
+    color: #49317d;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.btn-registro:hover {
+    background-color: #e8ddff;
+    color: #30245c;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 767px) {
+    .inicio-registro {
+        padding: 40px 20px;
+    }
+
+    .inicio-registro h2 {
+        font-size: 23px;
+    }
+
+    .inicio-registro p {
+        font-size: 14px;
+    }
+}
