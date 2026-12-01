@@ -20,7 +20,7 @@
         <h1>{{ post.titulo }}</h1>
 
         <div class="detalle-informacion">
-            <span>Por {{ post.autor }}</span>
+            <span>Por {{ post.autor.username }}</span>
             <span>{{ post.fecha_creacion|date:"d/m/Y - H:i" }}</span>
         </div>
 
@@ -36,17 +36,21 @@
         {{ post.contenido|linebreaks }}
     </div>
 
-    <div class="detalle-acciones">
+    {% if user.is_authenticated and user == post.autor %}
 
-        <a href="{% url 'editar_post' post.pk %}" class="btn-editar-detalle">
-            Editar publicación
-        </a>
+        <div class="detalle-acciones">
 
-        <a href="{% url 'eliminar_post' post.pk %}" class="btn-eliminar-detalle">
-            Eliminar publicación
-        </a>
+            <a href="{% url 'editar_post' post.pk %}" class="btn-editar-detalle">
+                Editar publicación
+            </a>
 
-    </div>
+            <a href="{% url 'eliminar_post' post.pk %}" class="btn-eliminar-detalle">
+                Eliminar publicación
+            </a>
+
+        </div>
+
+    {% endif %}
 
 </div>
 

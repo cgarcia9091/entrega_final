@@ -1,90 +1,159 @@
-# Blog Django
+﻿# Blog Django - Entrega Final
 
-Proyecto web de un blog desarrollado con Django. Permite gestionar publicaciones mediante operaciones CRUD (crear, listar, visualizar, editar y eliminar), administrar usuarios y perfiles personales, utilizando el ORM de Django y una base de datos SQLite.
+Proyecto web de un blog desarrollado con **Python y Django**, que permite gestionar publicaciones, registrar usuarios, administrar perfiles personales y cargar imágenes.
 
-## Descripción
+El proyecto integra las funcionalidades desarrolladas durante el curso, aplicando programación orientada a objetos, modelos, formularios, vistas, templates, autenticación y operaciones CRUD mediante el ORM de Django.
 
-Este proyecto contiene:
+## Tecnologías utilizadas
 
-- Proyecto principal `blog_project`.
-- Aplicación `posts` para gestionar publicaciones.
-- Aplicación `accounts` para gestionar usuarios y perfiles.
-- Templates HTML con herencia.
-- Estilos CSS personalizados.
-- Modelo `Post` para gestionar publicaciones.
-- Modelo `Perfil` relacionado con el usuario de Django.
-- Formularios mediante `ModelForm` y `UserCreationForm`.
-- CRUD completo de publicaciones.
-- Registro e inicio de sesión de usuarios.
+- Python 3.12 o superior.
+- Django 6.1.3.
+- SQLite.
+- Pillow.
+- HTML5.
+- CSS3.
+- Git y GitHub.
+
+## Estructura del proyecto
+
+El proyecto está organizado en las siguientes aplicaciones:
+
+- `blog_project`: configuración principal del proyecto Django.
+- `posts`: gestión de publicaciones del blog.
+- `accounts`: registro, autenticación y gestión de perfiles de usuario.
+
+También incluye templates HTML, archivos estáticos CSS, migraciones y archivos de configuración.
+
+## Funcionalidades principales
+
+### Gestión de publicaciones
+
+- Crear publicaciones.
+- Consultar el listado de publicaciones.
+- Visualizar el detalle de cada publicación.
+- Editar publicaciones propias.
+- Eliminar publicaciones propias.
+- Asignación automática del autor según el usuario autenticado.
+- Selección de estado: borrador, publicado o archivado.
+- Carga opcional de imágenes.
+
+Los visitantes pueden consultar las publicaciones. Para crear, editar o eliminar se requiere iniciar sesión. Cada usuario solamente puede modificar o eliminar sus propias publicaciones.
+
+### Usuarios y autenticación
+
+- Registro de nuevos usuarios.
+- Inicio de sesión.
 - Cierre de sesión.
-- Visualización y edición de perfiles.
-- Carga y visualización de imágenes de publicaciones y avatares.
-- Protección de operaciones mediante autenticación.
-- Panel administrativo de Django.
-- Gestión de archivos multimedia.
+- Protección de vistas mediante autenticación.
+- Navegación adaptada al estado de sesión.
+
+### Perfiles de usuario
+
+Cada usuario dispone de un perfil relacionado mediante una relación uno a uno (`OneToOneField`) con el modelo de usuario de Django.
+
+Permite:
+
+- Consultar información personal.
+- Editar la biografía.
+- Cargar y visualizar un avatar.
+- Agregar un enlace web personal o profesional.
+
+Los perfiles se crean automáticamente al registrar un usuario.
+
+### Imágenes y archivos multimedia
+
+Se utiliza `ImageField` junto con la biblioteca Pillow para gestionar imágenes de publicaciones y avatares.
+
+Configuración multimedia:
+
+```python
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+```
+
+Los archivos se almacenan localmente dentro de la carpeta `media/`, organizada en subcarpetas para publicaciones y avatares.
 
 ## Requisitos
 
 - Python 3.12 o superior.
-- Django 6.1.3.
-- Pillow.
+- Git.
+- pip.
 
-## Instalación
+Las dependencias del proyecto se encuentran en `requirements.txt`.
 
-Clonar el repositorio:
+## Instalación y configuración
+
+### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/cgarcia9091/entrega11.git 
+git clone https://github.com/cgarcia9091/entrega_final.git
 ```
 
 Ingresar a la carpeta:
 
 ```bash
-cd entrega11
+cd entrega_final
 ```
 
-Crear el entorno virtual:
+### 2. Crear y activar el entorno virtual
+
+Crear el entorno:
 
 ```bash
 python -m venv venv
 ```
 
-Activar el entorno virtual en Windows PowerShell:
+Activarlo en Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-Instalar las dependencias:
+### 3. Instalar las dependencias
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Aplicar las migraciones:
+### 4. Configurar las variables de entorno
+
+El proyecto utiliza variables de entorno para configurar la clave secreta, el modo de depuración y los hosts permitidos.
+
+Se incluye el archivo `.env.example` como plantilla de referencia. Django no carga automáticamente ese archivo; las variables deben definirse en el entorno.
+
+En Windows PowerShell se pueden definir las variables para la sesión actual:
+
+```powershell
+$env:DJANGO_SECRET_KEY = "colocar-una-clave-secreta-propia"
+$env:DJANGO_DEBUG = "True"
+$env:DJANGO_ALLOWED_HOSTS = "localhost,127.0.0.1"
+```
+
+Para generar una clave secreta nueva:
+
+```powershell
+python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+```
+
+La clave generada debe configurarse como valor de `DJANGO_SECRET_KEY`. No se debe publicar ni subir al repositorio.
+
+Para un entorno de producción se debe utilizar una clave secreta propia, desactivar el modo DEBUG y configurar los hosts permitidos.
+
+### 5. Aplicar las migraciones
 
 ```bash
-python manage.py makemigrations
 python manage.py migrate
 ```
 
-Verificar el proyecto:
-
-```bash
-python manage.py check
-```
-
-## Crear un superusuario
-
-Para acceder al panel administrativo, ejecutar:
+### 6. Crear un superusuario
 
 ```bash
 python manage.py createsuperuser
 ```
 
-Seguir las instrucciones para crear el nombre de usuario, correo electrónico y contraseña.
+Este usuario permitirá acceder al panel de administración de Django.
 
-## Ejecutar el servidor
+### 7. Ejecutar el servidor
 
 ```bash
 python manage.py runserver
@@ -92,127 +161,38 @@ python manage.py runserver
 
 Abrir en el navegador:
 
-- Inicio: http://127.0.0.1:8000/
-- Publicaciones: http://127.0.0.1:8000/posts/
-- Crear publicación: http://127.0.0.1:8000/posts/crear/
-- Acerca de: http://127.0.0.1:8000/acerca/
-- Registro: http://127.0.0.1:8000/registro/
-- Inicio de sesión: http://127.0.0.1:8000/login/
-- Cierre de sesión: http://127.0.0.1:8000/logout/
-- Mi perfil: http://127.0.0.1:8000/perfil/
-- Editar perfil: http://127.0.0.1:8000/perfil/editar/
-- Panel administrativo: http://127.0.0.1:8000/admin/
+`http://127.0.0.1:8000/`
 
-## Modelo Post
+## Panel de administración
 
-El modelo `Post` contiene los siguientes campos:
+El panel de administración se encuentra en:
 
-- `titulo`: título de la publicación.
-- `contenido`: contenido del post.
-- `autor`: autor de la publicación.
-- `fecha_creacion`: fecha generada automáticamente.
-- `estado`: permite seleccionar entre borrador, publicado y archivado.
-- `imagen`: permite cargar una imagen opcional para cada publicación.
+`http://127.0.0.1:8000/admin/`
 
-## Modelo Perfil
+Ingresar con las credenciales del superusuario creado anteriormente.
 
-El modelo `Perfil` permite almacenar información adicional de cada usuario.
+## Pruebas automatizadas
 
-Contiene los siguientes campos:
+El proyecto incluye pruebas para verificar funcionalidades de publicaciones, permisos de edición y eliminación, registro, inicio de sesión y acceso a perfiles.
 
-- `usuario`: relación uno a uno con el modelo User de Django.
-- `biografia`: descripción personal del usuario.
-- `avatar`: imagen de perfil opcional.
-- `link_web`: enlace a un sitio web personal o profesional.
+Para ejecutarlas:
 
-Cada perfil se crea al registrar un nuevo usuario mediante la vista de registro.
-
-## Registro y autenticación
-
-El proyecto utiliza el sistema de autenticación integrado de Django.
-
-Permite:
-
-- Registrar nuevos usuarios mediante `UserCreationForm`.
-- Iniciar sesión.
-- Cerrar sesión.
-- Redirigir a los usuarios no autenticados hacia el inicio de sesión cuando intentan acceder a páginas protegidas.
-- Mostrar diferentes opciones en el menú según el estado de autenticación.
-
-## Gestión de perfiles
-
-Los usuarios autenticados pueden:
-
-- Consultar su nombre de usuario y correo electrónico.
-- Visualizar su biografía.
-- Subir y visualizar un avatar.
-- Agregar un enlace web.
-- Editar su información personal.
-
-Los formularios permiten procesar imágenes mediante `request.FILES`.
-
-## CRUD de publicaciones
-
-La aplicación permite realizar las siguientes operaciones:
-
-- Crear nuevas publicaciones.
-- Listar todas las publicaciones.
-- Visualizar el detalle de una publicación.
-- Editar publicaciones existentes.
-- Eliminar publicaciones mediante una confirmación.
-
-Los formularios utilizan `ModelForm` para trabajar directamente con el modelo `Post`.
-
-Las operaciones de creación, edición y eliminación requieren que el usuario haya iniciado sesión.
-
-El listado y la visualización de publicaciones permanecen disponibles para todos los visitantes.
-
-## Carga de imágenes
-
-Se utiliza `ImageField` para permitir la carga de imágenes en las publicaciones y los perfiles.
-
-La biblioteca Pillow permite procesar los archivos de imagen.
-
-Las imágenes se almacenan en las siguientes carpetas:
-
-```text
-media/
-├── posts/
-└── avatares/
+```bash
+python manage.py test
 ```
 
-Configuración multimedia en `settings.py`:
+## Archivos excluidos del repositorio
 
-```python
-MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
-```
+Por razones de seguridad y mantenimiento, el repositorio no incluye:
 
-Durante el desarrollo, Django sirve los archivos multimedia mediante la configuración de URLs del proyecto.
+- `venv/`: entorno virtual local.
+- `db.sqlite3`: base de datos local.
+- `media/`: imágenes y archivos multimedia cargados por los usuarios.
+- `.env`: variables de entorno privadas.
+- `__pycache__/` y archivos `.pyc`.
 
-Las imágenes son opcionales tanto para las publicaciones como para los perfiles.
+Al clonar el proyecto se deben aplicar las migraciones y crear un superusuario. Las imágenes deberán cargarse nuevamente si no se dispone de una copia de la carpeta multimedia.
 
-## ORM y publicaciones dinámicas
+## Autor
 
-El proyecto utiliza el ORM de Django para consultar y administrar las publicaciones.
-
-En la página de inicio se muestran los posts cuyo estado sea publicado, ordenados por fecha de creación descendente.
-
-En el listado general se pueden consultar todas las publicaciones.
-
-Las publicaciones se muestran dinámicamente en los templates `inicio.html` y `lista_posts.html`.
-
-## Aplicaciones
-
-- `posts`: aplicación encargada de gestionar las publicaciones del blog.
-- `accounts`: aplicación encargada del registro, autenticación y gestión de perfiles de usuario.
-
-## Configuración
-
-- Idioma: español de Argentina (`es-ar`).
-- Zona horaria: `America/Argentina/Buenos_Aires`.
-- Base de datos: SQLite.
-- Gestión de imágenes: Pillow y Django `ImageField`.
-- Autenticación: sistema integrado de Django.
-- Entorno virtual: `venv`.
-
+Proyecto desarrollado como entrega final del curso de Python y Django.

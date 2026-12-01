@@ -13,9 +13,11 @@
             <p>Descubrí todas nuestras publicaciones.</p>
         </div>
 
-        <a href="{% url 'crear_post' %}" class="btn-nueva-publicacion">
-            + Nueva publicación
-        </a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'crear_post' %}" class="btn-nueva-publicacion">
+                + Nueva publicación
+            </a>
+        {% endif %}
     </div>
 
     <div class="posts-grid">
@@ -47,7 +49,7 @@
                     </p>
 
                     <div class="post-informacion">
-                        <span>Por {{ post.autor }}</span>
+                        <span>Por {{ post.autor.username }}</span>
                         <span>{{ post.fecha_creacion|date:"d/m/Y" }}</span>
                     </div>
 
@@ -57,13 +59,17 @@
                             Ver publicación
                         </a>
 
-                        <a href="{% url 'editar_post' post.pk %}" class="btn-editar-post">
-                            Editar
-                        </a>
+                        {% if user.is_authenticated and user == post.autor %}
 
-                        <a href="{% url 'eliminar_post' post.pk %}" class="btn-eliminar-post">
-                            Eliminar
-                        </a>
+                            <a href="{% url 'editar_post' post.pk %}" class="btn-editar-post">
+                                Editar
+                            </a>
+
+                            <a href="{% url 'eliminar_post' post.pk %}" class="btn-eliminar-post">
+                                Eliminar
+                            </a>
+
+                        {% endif %}
 
                     </div>
 
@@ -77,9 +83,11 @@
                 <h2>Todavía no hay publicaciones</h2>
                 <p>Cuando crees una publicación, aparecerá aquí.</p>
 
-                <a href="{% url 'crear_post' %}" class="btn-nueva-publicacion">
-                    Crear primera publicación
-                </a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'crear_post' %}" class="btn-nueva-publicacion">
+                        Crear primera publicación
+                    </a>
+                {% endif %}
             </div>
 
         {% endfor %}

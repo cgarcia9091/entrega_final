@@ -1,3 +1,4 @@
+
 {% extends 'posts/base.html' %}
 
 {% block content %}
@@ -32,12 +33,6 @@
             <label for="{{ form.contenido.id_for_label }}">Contenido</label>
             {{ form.contenido }}
             {{ form.contenido.errors }}
-        </div>
-
-        <div class="campo-formulario">
-            <label for="{{ form.autor.id_for_label }}">Autor</label>
-            {{ form.autor }}
-            {{ form.autor.errors }}
         </div>
 
         <div class="campo-formulario">
